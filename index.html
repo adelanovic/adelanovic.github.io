@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Adis Delanovic — Computer Scientist</title>
+    <meta
+      name="description"
+      content="Adis Delanovic’s work in AI simulation, machine learning and public data, including the AFRL Airlift Challenge."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="art.js"></script>
+    <script defer src="land.js"></script>
+    <script defer src="globe.js"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="out" viewBox="0 0 24 24">
+        <path
+          d="M5 19 19 5M5 5h14v14"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#top" aria-label="Adis Delanovic home">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <g stroke="currentColor" fill="none">
+              <circle cx="24" cy="24" r="18" />
+              <circle cx="24" cy="24" r="14" />
+              <path d="M0 24H48M24 0V48" />
+            </g>
+            <path fill="currentColor" d="M7 41 19 19 41 7 29 29Z" />
+            <path fill="var(--bg)" d="M11 37 20 21 27 28Z" />
+          </svg>
+          Adis Delanovic</a
+        >
+        <a href="#projects">Projects</a><a href="#publications">Publications</a
+        ><a href="#about">About</a
+        ><a class="contact" href="#contact"
+          >Contact <span aria-hidden="true">&#8600;</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap stage">
+          <div class="intro">
+            <div class="eyebrow">Computer scientist</div>
+            <h1>Adis <span>Delanovic</span></h1>
+            <p>
+              I build simulations to test AI decisions and interactive maps to
+              explore public data.
+            </p>
+            <div class="actions">
+              <a href="#projects"
+                >Explore projects <span aria-hidden="true">&#8595;</span></a
+              ><a href="https://github.com/adelanovic">GitHub &#8599;</a
+              ><a href="https://www.linkedin.com/in/delanovic"
+                >LinkedIn &#8599;</a
+              >
+            </div>
+          </div>
+          <figure>
+            <canvas
+              id="earth"
+              width="1600"
+              height="1400"
+              role="img"
+              aria-label="Globe showing illustrative air routes across continents"
+            ></canvas>
+          </figure>
+        </div>
+      </section>
+      <section class="wrap section" id="projects">
+        <div class="row">
+          <h2>Selected projects</h2>
+          <a class="link" href="https://github.com/adelanovic?tab=repositories"
+            >All repositories <svg><use href="#out" /></svg
+          ></a>
+        </div>
+        <div class="gallery">
+          <a href="https://github.com/airlift-challenge/airlift"
+            ><canvas
+              id="air"
+              width="840"
+              height="450"
+              aria-hidden="true"
+            ></canvas>
+            <h3>Airlift Challenge</h3>
+            <p>
+              I helped develop a simulator where AI agents schedule cargo
+              flights around weather delays and equipment failures.
+            </p>
+            <small>Python · Multi-agent simulation</small></a
+          >
+          <a href="https://github.com/adelanovic/AFRL-challenge-competition"
+            ><canvas
+              id="fire"
+              width="840"
+              height="450"
+              aria-hidden="true"
+            ></canvas>
+            <h3>Autonomous Firefighting</h3>
+            <p>
+              In this 2026 AFRL competition, drones learn to find and put out
+              fires while avoiding obstacles and dense smoke.
+            </p>
+            <small>Python · Reinforcement learning</small></a
+          >
+          <a href="https://github.com/adelanovic/oneida-county-911-data"
+            ><canvas
+              id="map"
+              width="840"
+              height="450"
+              aria-hidden="true"
+            ></canvas>
+            <h3>Oneida County 911</h3>
+            <p>
+              I turned 707 public reports into a searchable map of more than
+              half a million agency dispatches, with estimated street locations.
+            </p>
+            <small>Data engineering · Mapping</small></a
+          >
+          <a href="https://adelanovic.github.io/assemblybattlebots.github.io/">
+            <img
+              src="assets/battle-bots.png"
+              width="1500"
+              height="900"
+              alt="Battle Bots arena alongside the assembly editor and CPU inspector"
+              loading="lazy"
+            />
+            <h3>Battle Bots</h3>
+            <p>
+              I built a browser game where you write assembly code to control a
+              robot, inspect its CPU and watch it compete in a 2D arena.
+            </p>
+            <small>Assembly · Game development</small>
+          </a>
+          <a
+            href="https://github.com/adelanovic/IST707_Machine_Learning_Project"
+          >
+            <canvas
+              id="clusters"
+              width="840"
+              height="450"
+              aria-hidden="true"
+            ></canvas>
+            <h3>Bankruptcy Prediction</h3>
+            <p>
+              For Syracuse University’s IST 707 course, I tested how well Random
+              Forest and XGBoost predicted corporate bankruptcy compared with
+              the Altman Z-score.
+            </p>
+            <small>Python · Machine learning</small>
+          </a>
+        </div>
+        <details>
+          <summary>More projects</summary>
+          <a href="https://github.com/adelanovic/IST687_FAA_Dashboard"
+            >FAA Wildlife Strike Explorer</a
+          >
+          <a
+            href="https://github.com/adelanovic/IST659-Event-Ticketing-Group-Project"
+            >Event ticketing database and interface</a
+          >
+          <a href="https://github.com/adelanovic/CS249_Movie_Application"
+            >Movie search and watchlists</a
+          >
+          <a href="https://github.com/adelanovic/thank-me-later"
+            >Thank Me Later — Android budget tracker</a
+          >
+        </details>
+      </section>
+      <section id="publications" class="wrap section split">
+        <h2>Publications</h2>
+        <div>
+          <article>
+            <small>2024 · ICAPS workshop</small>
+            <h3>
+              Airlift Challenge: A Competition for Optimizing Cargo Delivery
+            </h3>
+            <p><strong>Adis Delanovic</strong>, Carmen Chiu and Andre Beckus</p>
+            <a
+              class="link"
+              href="https://icaps24.icaps-conference.org/program/workshops/wipc/3_airlift_challenge_a_competitio.pdf"
+              >Workshop paper (PDF) ↗</a
+            >
+            <small>2025 · Revised preprint</small>
+            <p>
+              <strong>Adis Delanovic</strong>, Carmen Chiu, John F. Kolen,
+              Marvin Gülhan, Jonathan Cawalla and Andre Beckus
+            </p>
+            <a class="link" href="https://arxiv.org/abs/2404.17716v2"
+              >Read the revision on arXiv ↗</a
+            >
+          </article>
+          <article>
+            <small>2023 · Proceedings of SPIE</small>
+            <h3>
+              Results of the airlift challenge: a multi-agent AI planning
+              competition
+            </h3>
+            <p>
+              <strong>Adis Delanovic</strong>, Carmen Chiu, John F. Kolen,
+              Abeynaya Gnanasekaran, Amit Surana, Kunal Srivastava, Hongyu
+              (Alice) Zhu, Yiqing Lin, Norman Bukingolts, Devin Willis, Nickolas
+              Arustamyan, Adam Sardouk, Matthew Huynh, Dali Grimaux-De camps,
+              Kaleb Smith, David Bragg and Andre Beckus
+            </p>
+            <a class="link" href="https://doi.org/10.1117/12.2664868"
+              >DOI 10.1117/12.2664868 ↗</a
+            >
+          </article>
+          <article>
+            <small>2022 · Proceedings of SPIE</small>
+            <h3>
+              A methodology for flattening the command and control problem space
+            </h3>
+            <p>
+              Carmen Chiu, <strong>Adis Delanovic</strong>, Jill Platts, Alexa
+              Loy and Andre Beckus
+            </p>
+            <a class="link" href="https://doi.org/10.1117/12.2615180"
+              >DOI 10.1117/12.2615180 ↗</a
+            >
+          </article>
+        </div>
+      </section>
+      <section id="about" class="wrap section split">
+        <h2>About me</h2>
+        <div>
+          <p>
+            When a flight is delayed, how should the rest of the delivery
+            schedule change? That question shaped my work at the Air Force
+            Research Laboratory.
+          </p>
+          <p>
+            On the Airlift Challenge team, I helped build a way for researchers
+            to test their answers under the same conditions. My coauthors and I
+            documented the simulator, how we evaluated the agents and the
+            competition results.
+          </p>
+          <p>
+            My coursework at Syracuse University and SUNY Polytechnic Institute
+            spans machine learning, databases and computer organization.
+          </p>
+          <a
+            class="link"
+            href="https://www.af.mil/News/Article-Display/Article/3457518/afrl-airlift-challenge-tests-ai-based-logistics-for-future-operations/"
+            >AFRL coverage ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap row">
+        <h2>Get in touch</h2>
+        <a href="https://www.linkedin.com/in/delanovic">LinkedIn ↗</a
+        ><a href="https://github.com/adelanovic">GitHub ↗</a>
+      </div>
+      <a class="wrap back" href="#top">Adis Delanovic ↑</a>
+    </footer>
+  </body>
+</html>
