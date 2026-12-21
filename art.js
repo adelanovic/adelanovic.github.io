@@ -232,6 +232,89 @@ function clusters() {
   }
 }
 
+function orchestrator() {
+  const c = context("orchestrator", "#192334");
+  grid(c, "#66799c66", 420, 225, 14);
+  const mint = "#86e5c4",
+    amber = "#ffc17a";
+  c.lineCap = "round";
+  c.lineJoin = "round";
+  for (const y of [48, 112, 176]) {
+    const color = y === 112 ? amber : mint;
+    c.strokeStyle = color;
+    c.lineWidth = 1.5;
+    c.stroke(
+      new Path2D(`M65 ${y} H120 C165 ${y} 155 112 200 112
+      H220 C265 112 255 ${y} 300 ${y} H354`),
+    );
+    circle(c, 64, y, 21, "#7892b0", "#253c54");
+    line(
+      c,
+      [
+        [59, y - 8],
+        [59, y + 8],
+      ],
+      "#d9eaff",
+      2,
+    );
+    line(
+      c,
+      [
+        [59, y + 3],
+        [69, y - 2],
+        [69, y - 8],
+      ],
+      "#d9eaff",
+      2,
+    );
+    for (const [x, dy] of [
+      [59, -8],
+      [59, 8],
+      [69, -8],
+    ])
+      circle(c, x, y + dy, 2.5, "#d9eaff", "#253c54", 1.5);
+    circle(c, 354, y, 14, color, "#192334", 2);
+    if (y === 112) {
+      line(
+        c,
+        [
+          [354, y - 6],
+          [354, y + 1],
+        ],
+        color,
+        3,
+      );
+      circle(c, 354, y + 6, 1, color, color);
+    } else
+      line(
+        c,
+        [
+          [348, y],
+          [352, y + 4],
+          [360, y - 5],
+        ],
+        color,
+        2.5,
+      );
+  }
+  circle(c, 210, 112, 37, "#86e5c455", "#192334");
+  circle(c, 210, 112, 29, mint, "#243d48", 2);
+  line(
+    c,
+    [
+      [189, 112],
+      [199, 112],
+      [205, 98],
+      [214, 126],
+      [220, 112],
+      [231, 112],
+    ],
+    mint,
+    2.5,
+  );
+}
+
+orchestrator();
 airlift();
 fire();
 map();
