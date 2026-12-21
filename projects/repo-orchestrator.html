@@ -93,192 +93,95 @@
       <small>Python &middot; GitHub Actions &middot; Docker</small>
 
       <p>
-        Suppose a scheduled job runs on time and GitHub marks it successful. The
-        published dataset is still a week old. Which signal should decide
-        whether to deploy?
-      </p>
-      <p>
-        I built Repo Orchestrator so a team can check both the workflow and its
-        output across multiple repositories. The same evidence answers two
-        separate questions. What needs someone’s attention? Which commit, if
-        any, can we deploy?
+        I built Repo Orchestrator to catch failures that a green GitHub Actions
+        run can miss, like a scheduled job that leaves yesterday's data online.
       </p>
       <section>
         <h2>System architecture</h2>
-        <p>
-          For each repository, the coordinator runs the configured checks in
-          parallel. A supervisor interprets the results for people. A separate
-          policy check lists anything that blocks deployment.
-        </p>
-        <div
-          class="architecture"
-          role="group"
-          aria-label="Repo Orchestrator architecture"
+        <a
+          class="diagram"
+          href="../assets/orchestrator.svg"
+          aria-label="Open the full-size architecture diagram"
         >
-          <div class="hub">
-            <b>Python coordinator</b
-            ><span>Reads each repository’s configuration</span>
-          </div>
-          <div class="connector">↓ Parallel checks</div>
-          <div class="workers">
-            <div>Local Git</div>
-            <div>Pull requests</div>
-            <div>Required CI</div>
-            <div>Schedules</div>
-            <div>Published data</div>
-          </div>
-          <div class="connector">↓ One report per repository</div>
-          <div class="branches">
-            <div>
-              <b>Supervisor</b
-              ><span>Classifies health and suggests a response</span>
-              <div class="connector">↓</div>
-              <b>Incident review</b
-              ><span>Local SQLite history or a private GitHub inbox</span>
-            </div>
-            <div>
-              <b>Deployment policy</b
-              ><span
-                >Checks configuration, errors, CI and published results</span
-              >
-              <div class="connector">↓</div>
-              <b>Deployment request</b
-              ><span
-                >Requires a matching approved commit and a fresh branch
-                check</span
-              >
-            </div>
-          </div>
-          <div class="separate">
-            <b>Optional local repair</b
-            ><span
-              >Reproduce failed CI → propose a patch → test in Docker → review →
-              draft pull request only if publishing is enabled</span
-            >
-          </div>
+          <img
+            src="../assets/orchestrator.svg"
+            width="820"
+            height="540"
+            alt="Five parallel checks feed a repository report. The supervisor records incident decisions, a local worker tests optional repairs, and a separate policy checks deployment eligibility."
+          />
+        </a>
+        <div class="diagram-links">
+          <a href="../assets/orchestrator.svg">Full-size diagram &#8599;</a>
+          <a href="../assets/orchestrator-dashboard.png"
+            >Sample dashboard &#8599;</a
+          >
         </div>
         <p>
-          The local dashboard groups consecutive failures of the same check into
-          one incident. The optional GitHub inbox keeps its own history in a
-          private repository. The hosted monitor can flag a problem and record a
-          decision. It cannot run a repair or deploy.
+          Approving an incident records a decision. Deploying code requires
+          separate approval for the exact commit that passed the checks.
         </p>
       </section>
       <section>
-        <h2>How the decisions work</h2>
-        <p>
-          These examples show how the same rules handle different evidence.
-          Select a case to follow the decision.
-        </p>
+        <h2>Decision examples</h2>
         <div class="cases">
-          <details name="case" open>
+          <details name="case">
             <summary>Job passed, data stale</summary>
             <p>
-              <strong>Supervisor · Attention.</strong> The schedule check sees a
-              recent run. The output check finds a timestamp outside the
-              configured freshness window.
-            </p>
-            <p>
-              <strong>Deployment blocked.</strong> The operator checks the
-              upstream source before rebuilding the dataset. Approving that
-              proposal in the inbox leaves the block in place until a new check
-              verifies fresh data.
+              The job ran on time, but its report is 42 hours old against a
+              36-hour limit. Deployment stays blocked until a fresh check
+              confirms the data is current.
             </p>
           </details>
           <details name="case">
             <summary>Required tests still running</summary>
             <p>
-              <strong>Supervisor · Waiting.</strong> With no failures, the scan
-              can exit successfully while a required test is pending.
-            </p>
-            <p>
-              <strong>Deployment blocked.</strong> The policy requires a
-              successful push run for every required workflow on the current
-              commit. A passing run on the previous commit cannot satisfy that
-              requirement.
+              The scan can finish without errors while CI is pending. Every
+              required workflow must pass on the current commit before
+              deployment.
             </p>
           </details>
           <details name="case">
             <summary>Required CI failed</summary>
             <p>
-              <strong>Supervisor · Attention.</strong> The operator can inspect
-              the failing job and start a local repair. The repair worker must
-              reproduce the failure before asking a model for a patch.
-            </p>
-            <p>
-              <strong>Review required.</strong> A candidate that passes Docker
-              tests goes to a separate model review. A rejection goes back to
-              the writer. After three unsuccessful attempts, a person takes
-              over. Explicit publication can open a draft pull request. The tool
-              never merges it.
+              A local worker reproduces the failure and tests proposed fixes in
+              Docker. Passing patches go to model review. After three
+              unsuccessful attempts, a person takes over. Publishing a draft
+              pull request is optional.
             </p>
           </details>
           <details name="case">
             <summary>Branch changed after approval</summary>
             <p>
-              <strong>Checks passed on commit A.</strong> The operator supplies
-              A’s full commit ID, but the remote branch now points to B.
-            </p>
-            <p>
-              <strong>Request stopped.</strong> The coordinator checks the
-              branch again immediately before dispatch. B needs its own checks
-              and approval.
+              The reviewer approved commit A. If the branch now points to B,
+              dispatch stops. B needs its own checks and approval.
             </p>
           </details>
           <details name="case">
             <summary>All checks and approvals match</summary>
             <p>
-              <strong>Ready to request deployment.</strong> The deployment
-              workflow and required checks are configured. Workers reported no
-              errors, required CI and configured outcomes passed, and the
-              approved commit matches the branch tip.
+              The coordinator requests deployment of the approved commit. The
+              target workflow must validate that commit and report whether
+              deployment succeeded.
             </p>
+          </details>
+          <details name="case">
+            <summary>Try the repair demo</summary>
             <p>
-              <strong>Request sent.</strong> The target workflow must validate
-              and deploy that exact commit. GitHub’s acceptance confirms only
-              that the workflow was requested. The operator still checks its
-              result.
+              With Docker running, use
+              <code>python orchestrator.py demo</code> in the starter
+              repository. Watch one patch fail and another pass in a temporary
+              checkout. No API key or push access is needed.
             </p>
           </details>
         </div>
       </section>
       <section>
-        <h2>What an inbox approval means</h2>
-        <p>
-          Each request identifies a proposed response and the evidence behind
-          it. When a reviewer chooses approve or decline, a fresh scan must
-          still match the pending request. If the evidence changed or the
-          revision cannot be verified, the inbox rejects the decision.
-        </p>
-        <p>
-          The inbox records who decided, when and which proposal they reviewed.
-          That record grants no permission to edit code, rerun a workflow or
-          deploy. Each action requires a separate step.
-        </p>
-      </section>
-      <section>
-        <h2>Testing a proposed fix</h2>
-        <p>
-          Monitoring is read-only by default. The optional repair workflow tests
-          proposed changes in Docker. To see how it works without an AI key, run
-          <code>python orchestrator.py demo</code> from the starter repository
-          with Docker running.
-        </p>
-        <p>
-          The demo tries two scripted fixes for a broken addition function. The
-          first multiplies the inputs. When the tests fail, the tool restores
-          the original code and tries addition. The second patch passes and gets
-          committed in a temporary checkout. Nothing is pushed.
-        </p>
+        <h2>Source code</h2>
         <a
           class="link"
           href="https://github.com/adelanovic/repo-orchestrator-starter"
+          >Public starter on GitHub &#8599;</a
         >
-          View the public starter on GitHub &#8599;
-        </a>
-      </section>
-      <section>
-        <h2>Explore the implementation</h2>
         <a
           class="link"
           href="https://github.com/adelanovic/repo-orchestrator-starter/blob/main/orchestrator.py"

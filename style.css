@@ -268,7 +268,7 @@ h3 {
   margin-bottom: 16px;
 }
 .gallery h3:after {
-  content: " ↗";
+  content: " â†—";
   font: 0.55em Manrope;
   color: var(--gold);
 }
@@ -290,10 +290,10 @@ summary:after {
   content: "+";
 }
 details[open] summary:after {
-  content: "−";
+  content: "âˆ’";
 }
 details a:after {
-  content: "↗";
+  content: "â†—";
 }
 .split {
   display: grid;
@@ -458,71 +458,23 @@ footer h2 {
   margin-top: 32px;
 }
 
-.architecture {
-  --surface: #122824;
-  --edge: #36554e;
-}
-.architecture {
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.5;
-}
-.architecture b,
-.architecture span {
+.diagram,
+.diagram img {
   display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
 }
-.architecture b {
-  color: var(--gold);
-  font-size: 16px;
-}
-.architecture .hub,
-.architecture .workers div,
-.architecture .branches > div,
-.architecture .separate {
-  background: var(--surface);
-  border: 1px solid var(--edge);
-  border-radius: 8px;
-  padding: 14px 10px;
-}
-.architecture .hub {
-  max-width: 360px;
-  margin: auto;
-}
-.architecture .connector {
-  padding: 9px;
-  color: var(--gold);
-  font-size: 13px;
-}
-.architecture .workers,
-.architecture .branches {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-}
-.architecture .workers div {
-  display: grid;
-  place-items: center;
-  padding: 10px 4px;
-}
-.architecture .branches {
-  grid-template-columns: 1fr 1fr;
-}
-.architecture .separate {
+.diagram-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
   margin-top: 14px;
-  border-style: dashed;
-  text-align: left;
-  padding: 16px;
+  font-size: 15px;
+  color: var(--gold);
 }
-@media (max-width: 580px) {
-  .architecture .workers {
-    grid-template-columns: 1fr 1fr;
-  }
-  .architecture .workers div:last-child {
-    grid-column: 1/-1;
-  }
-  .architecture .branches {
-    grid-template-columns: 1fr;
-  }
+.diagram-links a:hover {
+  text-decoration: underline;
 }
 .cases summary {
   font-size: clamp(16px, 2vw, 19px);
